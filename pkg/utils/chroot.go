@@ -69,7 +69,7 @@ func ChrootedCallback(cfg *types.Config, path string, bindMounts map[string]stri
 	return chroot.RunCallback(callback)
 }
 
-// Sets additional bind mounts for the chroot enviornment. They are represented
+// Sets additional bind mounts for the chroot environment. They are represented
 // in a map where the key is the path outside the chroot and the value is the
 // path inside the chroot.
 func (c *Chroot) SetExtraMounts(extraMounts map[string]string) {
@@ -241,7 +241,7 @@ func (c *Chroot) Run(command string, args ...string) (out []byte, err error) {
 	}
 	err = c.RunCallback(callback)
 	if err != nil {
-		c.config.Logger.Errorf("Cant run command %s with args %v on chroot: %s", command, args, err)
+		c.config.Logger.Errorf("Can't run command %s with args %v on chroot: %s", command, args, err)
 		c.config.Logger.Debugf("Output from command: %s", out)
 	}
 	return out, err

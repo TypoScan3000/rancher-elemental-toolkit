@@ -41,14 +41,14 @@ func addPowerFlags(cmd *cobra.Command) {
 	cmd.Flags().Bool("poweroff", false, "Shutdown the system after install")
 }
 
-// addSharedInstallUpgradeFlags add flags shared between install, upgrade and reset
+// addSharedInstallUpgradeFlags adds flags shared between install, upgrade and reset
 func addSharedInstallUpgradeFlags(cmd *cobra.Command) {
 	addResetFlags(cmd)
 	addRecoverySystemFlag(cmd)
 	addSquashFsCompressionFlags(cmd)
 }
 
-// addResetFlags add flags shared between reset, install and upgrade
+// addResetFlags adds flags shared between reset, install and upgrade
 func addResetFlags(cmd *cobra.Command) {
 	cmd.Flags().String("directory", "", "Use directory as source to install from")
 	_ = cmd.Flags().MarkDeprecated("directory", "'directory' is deprecated please use 'system' instead")
@@ -78,10 +78,10 @@ func addRecoverySystemFlag(cmd *cobra.Command) {
 
 // addSnapshotLabelsFlag adds labels to be applied to any newly created snapshot, applies to install, reset, upgrade, and upgrade-recovery actions.
 func addSnapshotLabelsFlag(cmd *cobra.Command) {
-	cmd.Flags().StringToString("snapshot-labels", map[string]string{}, "Add labels to the to the system (ex. --snapshot-labels my-label=foo,my-other-label=bar)")
+	cmd.Flags().StringToString("snapshot-labels", map[string]string{}, "Add labels to the system (ex. --snapshot-labels my-label=foo,my-other-label=bar)")
 }
 
-// addLocalImageFlag add local image flag shared between install, pull-image, upgrade
+// addLocalImageFlag adds local image flag shared between install, pull-image, upgrade
 func addLocalImageFlag(cmd *cobra.Command) {
 	cmd.Flags().Bool("local", false, "Use an image from local cache")
 }
@@ -95,7 +95,7 @@ func addSnapshotterFlags(cmd *cobra.Command) {
 	cmd.Flags().Var(snapshotterType, "snapshotter.type", "Sets the snapshotter type to install")
 }
 
-// addVerifyRegistryFlag add local image flag shared between install, pull-image, upgrade
+// addTLSVerifyFlag adds tls-verify flag shared between install, pull-image, upgrade
 func addTLSVerifyFlag(cmd *cobra.Command) {
 	cmd.Flags().Bool("tls-verify", true, "Require HTTPS and verify certificates of registries (default: true)")
 }
@@ -173,7 +173,7 @@ type enum struct {
 	Value   string
 }
 
-// newEnum give a list of allowed flag parameters, where the second argument is the default
+// newEnumFlag gives a list of allowed flag parameters, where the second argument is the default
 func newEnumFlag(allowed []string, d string) *enum {
 	return &enum{
 		Allowed: allowed,

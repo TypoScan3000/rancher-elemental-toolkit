@@ -74,7 +74,7 @@ func NewUpgradeRecoveryAction(config *types.RunConfig, spec *types.UpgradeSpec, 
 			return nil, fmt.Errorf("undefined state partition")
 		}
 		// A nil State should never be the case.
-		// However if it happens we need to abort, we we can't recreate
+		// However if it happens we need to abort, we can't recreate
 		// a correct install state when upgrading recovery only.
 		if u.spec.State == nil {
 			return nil, fmt.Errorf("could not load current install state")

@@ -75,7 +75,7 @@ func DirSizeMB(fs types.FS, path string, excludes ...string) (uint, error) {
 }
 
 // Check if a file or directory exists. noFollow flag determines to
-// not follow symlinks to check files existance.
+// not follow symlinks to check file existence.
 func Exists(fs types.FS, path string, noFollow ...bool) (bool, error) {
 	var err error
 	if len(noFollow) > 0 && noFollow[0] {
@@ -93,7 +93,7 @@ func Exists(fs types.FS, path string, noFollow ...bool) (bool, error) {
 }
 
 // RemoveAll removes the specified path.
-// It silently drop NotExists errors.
+// It silently drops NotExists errors.
 func RemoveAll(fs types.FS, path string) error {
 	err := fs.RemoveAll(path)
 	if !os.IsNotExist(err) {

@@ -35,7 +35,7 @@ type VHDHeader struct {
 	// Can be 0x00000000 (no features), 0x00000001 (Temporary, candidate for deletion on shutdown) or 0x00000002 (Reserved)
 	FileFormatVersion  [4]byte   // Divided into a major/minor version and matches the version of the specification used in creating the file.
 	DataOffset         [8]byte   // For fixed disks, this field should be set to 0xFFFFFFFF.
-	Timestamp          [4]byte   // Sstores the creation time of a hard disk image. This is the number of seconds since January 1, 2000 12:00:00 AM in UTC/GMT.
+	Timestamp          [4]byte   // Stores the creation time of a hard disk image. This is the number of seconds since January 1, 2000 12:00:00 AM in UTC/GMT.
 	CreatorApplication [4]byte   // Used to document which application created the hard disk.
 	CreatorVersion     [4]byte   // This field holds the major/minor version of the application that created the hard disk image.
 	CreatorHostOS      [4]byte   // This field stores the type of host operating system this disk image is created on.
